@@ -108,7 +108,7 @@ export function Web3Provider({ children }) {
   async function marcheazaTrimis(id, awb) {
     setLoading(true);
     try {
-      // MOCK: în producție AWB-ul e verificat prin API FanCourier înainte de acest apel
+      // MOCK: în teorie AWB-ul e verificat prin API FanCourier, m am gandit, dar nu prea ai cum sa ... demonstrezi nu ?
       const tx = await contract.marcheazaTrimis(id, awb);
       await tx.wait();
       showMesaj("AWB introdus cu succes!");

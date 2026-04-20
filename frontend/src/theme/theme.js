@@ -24,7 +24,7 @@ export const darkTheme = createTheme({
   palette: {
     mode: "dark",
     primary: {
-      main: "#D4AF37", // auriu
+      main: "#D4AF37",
       light: "#F0D060",
       dark: "#A68920",
       contrastText: "#000",
@@ -61,7 +61,7 @@ export const lightTheme = createTheme({
   palette: {
     mode: "light",
     primary: {
-      main: "#6B6B6B", // argintiu inchis
+      main: "#6B6B6B",
       light: "#9E9E9E",
       dark: "#424242",
       contrastText: "#fff",

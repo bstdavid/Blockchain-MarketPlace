@@ -59,7 +59,6 @@ export default function Listeaza() {
   return (
     <Box>
       <Container maxWidth="lg" sx={{ py: 6 }}>
-        {/* TITLU */}
         <Typography variant="h4" fontWeight={800} sx={{ mb: 1 }}>
           Listează un produs
         </Typography>
@@ -81,7 +80,6 @@ export default function Listeaza() {
             flexDirection: { xs: "column", md: "row" },
           }}
         >
-          {/* FORMULAR */}
           <Box sx={{ flex: 1 }}>
             <Card
               elevation={0}
@@ -149,7 +147,6 @@ export default function Listeaza() {
                   helperText="Link direct către imaginea produsului"
                 />
 
-                {/* PREVIEW POZA */}
                 {pozaURL && (
                   <Box>
                     <Button
@@ -201,7 +198,6 @@ export default function Listeaza() {
             </Card>
           </Box>
 
-          {/* REGULI */}
           <Box sx={{ width: { xs: "100%", md: 320 } }}>
             <Card
               elevation={0}

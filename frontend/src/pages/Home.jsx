@@ -86,7 +86,6 @@ export default function Home() {
           contract. Anonim. Fără comisioane ascunse.
         </Typography>
 
-        {/* SEARCH */}
         <TextField
           placeholder="Caută după nume sau mărime..."
           value={search}
@@ -104,14 +103,12 @@ export default function Home() {
       </Box>
 
       <Container maxWidth="xl" sx={{ py: 6 }}>
-        {/* MESAJ GLOBAL */}
         {mesaj.text && (
           <Alert severity={mesaj.tip} sx={{ mb: 3, borderRadius: 2 }}>
             {mesaj.text}
           </Alert>
         )}
 
-        {/* NU E CONECTAT */}
         {!adresaUser && (
           <Alert severity="info" sx={{ mb: 4, borderRadius: 2 }}>
             Conectează-te cu MetaMask din navbar pentru a cumpăra sau vinde
@@ -119,7 +116,6 @@ export default function Home() {
           </Alert>
         )}
 
-        {/* LOADING SKELETONS */}
         {loadingProduse && (
           <Grid container spacing={3}>
             {[1, 2, 3, 4].map((i) => (
@@ -136,7 +132,6 @@ export default function Home() {
           </Grid>
         )}
 
-        {/* CARUSEL PRODUSE NOI */}
         {!loadingProduse && produseNoi.length > 0 && !search && (
           <ProductCarousel
             produse={produseNoi}
@@ -145,7 +140,6 @@ export default function Home() {
           />
         )}
 
-        {/* TOATE PRODUSELE */}
         {!loadingProduse && (
           <>
             <Typography

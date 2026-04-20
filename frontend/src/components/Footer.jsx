@@ -28,7 +28,7 @@ const FOOTER_LINKS = [
 ];
 
 const DISCLAIMER =
-  "SneakerSwap este o platformă descentralizată peer-to-peer. Nu garantăm autenticitatea produselor, conținutul coletelor sau acțiunile utilizatorilor. Tranzacțiile sunt finale și gestionate exclusiv de smart contract. Folosești platforma pe propria răspundere.";
+  "Ca si concept, cool, dar daca introduci ... factorul uman, lasa de dorit, dar pentru acest proiect chiar e okay";
 
 export default function Footer() {
   return (
@@ -44,7 +44,6 @@ export default function Footer() {
       }}
     >
       <Grid container spacing={4} sx={{ mb: 4 }}>
-        {/* BRAND */}
         <Grid item xs={12} md={3}>
           <Typography
             variant="h6"
@@ -52,19 +51,17 @@ export default function Footer() {
             color="primary.main"
             sx={{ mb: 1 }}
           >
-            👟 SneakerSwap
+            👟 SS
           </Typography>
           <Typography
             variant="body2"
             color="text.secondary"
             sx={{ lineHeight: 1.7 }}
           >
-            Marketplace descentralizat pentru sneakers second-hand. Fără
-            intermediari, fără comisioane ascunse.
+            Un marketplace in teorie.
           </Typography>
         </Grid>
 
-        {/* LINKURI */}
         {FOOTER_LINKS.map((sectiune) => (
           <Grid item xs={6} md={2} key={sectiune.titlu}>
             <Typography variant="subtitle2" fontWeight={700} sx={{ mb: 1.5 }}>
@@ -90,10 +87,9 @@ export default function Footer() {
           </Grid>
         ))}
 
-        {/* DISCLAIMER */}
         <Grid item xs={12} md={3}>
           <Typography variant="subtitle2" fontWeight={700} sx={{ mb: 1.5 }}>
-            ⚠️ Disclaimer
+            ⚠️ Atentie
           </Typography>
           <Typography
             variant="caption"
@@ -120,7 +116,7 @@ export default function Footer() {
           © 2026 Davidica.Imi rezerv singur toate drepturile.
         </Typography>
         <Typography variant="caption" color="text.secondary">
-          Powered by Ethereum · Smart Contract Verified
+          Ethereum · Smart Contract
         </Typography>
       </Box>
     </Box>

@@ -66,7 +66,7 @@ export default function WelcomePopup({ onClose }) {
     >
       <DialogTitle sx={{ pb: 1 }}>
         <Typography variant="h5" fontWeight={700}>
-          👟 Bine ai venit pe SneakerSwap
+          👟 Bine ai venit pe SS
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
           Citește cu atenție regulile platformei înainte să continui

@@ -58,7 +58,6 @@ export default function ProductCard({ produs, onRefresh }) {
         flexDirection: "column",
       }}
     >
-      {/* IMAGINE */}
       <CardMedia
         component="img"
         height={220}
@@ -69,7 +68,6 @@ export default function ProductCard({ produs, onRefresh }) {
       />
 
       <CardContent sx={{ flexGrow: 1, pb: 1 }}>
-        {/* NUME + STATUS */}
         <Box
           sx={{
             display: "flex",
@@ -93,7 +91,6 @@ export default function ProductCard({ produs, onRefresh }) {
           />
         </Box>
 
-        {/* MARIME */}
         <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
           Mărime: <strong>{produs.marime}</strong>
         </Typography>
@@ -118,7 +115,6 @@ export default function ProductCard({ produs, onRefresh }) {
           </Typography>
         </Tooltip>
 
-        {/* ICONITE INFO */}
         <Box sx={{ display: "flex", gap: 2, mb: 1 }}>
           <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
             <LocalShippingIcon sx={{ fontSize: 14, color: "text.secondary" }} />
@@ -134,7 +130,6 @@ export default function ProductCard({ produs, onRefresh }) {
           </Box>
         </Box>
 
-        {/* EXPIRA */}
         <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
           <AccessTimeIcon sx={{ fontSize: 12, color: "text.secondary" }} />
           <Typography variant="caption" color="text.secondary">
@@ -146,7 +141,6 @@ export default function ProductCard({ produs, onRefresh }) {
         </Box>
       </CardContent>
 
-      {/* PRET + BUTON */}
       <CardActions
         sx={{
           px: 2,

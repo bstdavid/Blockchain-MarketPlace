@@ -47,7 +47,7 @@ export default function Navbar({ isDark, toggleTheme }) {
         variant="h6"
         sx={{ px: 2, pb: 2, fontWeight: 700, color: "primary.main" }}
       >
-        👟 SneakerSwap
+        👟 SS
       </Typography>
       <Divider />
       <List>
@@ -129,7 +129,6 @@ export default function Navbar({ isDark, toggleTheme }) {
         }}
       >
         <Toolbar sx={{ justifyContent: "space-between", px: { xs: 2, md: 4 } }}>
-          {/* LOGO */}
           <Typography
             component={Link}
             to="/"
@@ -144,7 +143,6 @@ export default function Navbar({ isDark, toggleTheme }) {
             👟 SneakerSwap
           </Typography>
 
-          {/* DESKTOP NAV */}
           {!isMobile && (
             <Box sx={{ display: "flex", gap: 1 }}>
               {navLinks.map((link) => (
@@ -167,7 +165,6 @@ export default function Navbar({ isDark, toggleTheme }) {
             </Box>
           )}
 
-          {/* DESKTOP DREAPTA */}
           {!isMobile && (
             <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
               <IconButton onClick={toggleTheme} size="small">
@@ -217,7 +214,6 @@ export default function Navbar({ isDark, toggleTheme }) {
             </Box>
           )}
 
-          {/* MOBILE HAMBURGER */}
           {isMobile && (
             <IconButton onClick={() => setDrawerOpen(true)} color="inherit">
               <MenuIcon />
@@ -226,7 +222,6 @@ export default function Navbar({ isDark, toggleTheme }) {
         </Toolbar>
       </AppBar>
 
-      {/* MOBILE DRAWER */}
       <Drawer
         anchor="right"
         open={drawerOpen}

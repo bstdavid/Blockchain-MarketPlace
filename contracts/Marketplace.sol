@@ -3,10 +3,6 @@ pragma solidity ^0.8.0;
 
 contract MarketplaceSecondHand {
 
-    // ==========================================
-    // VARIABILE DE STARE
-    // ==========================================
-
     address public owner;
     bool public pauzat = false;
     bool private locked = false;
@@ -34,20 +30,12 @@ contract MarketplaceSecondHand {
     mapping(address => uint) public numarListariPeAdresa;
     mapping(address => uint) public ultimaActiune;
 
-    // ==========================================
-    // EVENIMENTE
-    // ==========================================
-
     event ProdusListat(uint id, address vanzator, uint pret);
     event ProdusCumparat(uint id, address cumparator, uint pret);
     event ProdusTrimis(uint id, string awb);
     event ProdusLivrat(uint id, address vanzator, uint suma);
     event BaniReturnati(uint id, address cumparator, uint suma);
     event SoldRetras(address utilizator, uint suma);
-
-    // ==========================================
-    // MODIFIERS
-    // ==========================================
 
     modifier doarOwner() {
         require(msg.sender == owner, "Doar proprietarul poate face asta!");
@@ -75,17 +63,9 @@ contract MarketplaceSecondHand {
         _;
     }
 
-    // ==========================================
-    // CONSTRUCTOR
-    // ==========================================
-
     constructor() {
         owner = msg.sender;
     }
-
-    // ==========================================
-    // FUNCTII VANZATOR
-    // ==========================================
 
     function listeazaProdus(
         string memory _nume,
@@ -138,10 +118,6 @@ contract MarketplaceSecondHand {
         emit ProdusTrimis(id, _awb);
     }
 
-    // ==========================================
-    // FUNCTII CUMPARATOR
-    // ==========================================
-
     function cumpara(uint id)
         public payable candActiv rateLimit produsExista(id)
     {
@@ -157,10 +133,6 @@ contract MarketplaceSecondHand {
 
         emit ProdusCumparat(id, msg.sender, msg.value);
     }
-
-    // ==========================================
-    // FUNCTII OWNER
-    // ==========================================
 
     function confirmaLivrare(uint id)
         public doarOwner noReentrancy produsExista(id)
@@ -205,10 +177,6 @@ contract MarketplaceSecondHand {
         pauzat = false;
     }
 
-    // ==========================================
-    // WITHDRAWAL PATTERN
-    // ==========================================
-
     function retrageSold() public noReentrancy {
         uint suma = balante[msg.sender];
         require(suma > 0, "Nu ai sold de retras!");
@@ -218,10 +186,6 @@ contract MarketplaceSecondHand {
 
         emit SoldRetras(msg.sender, suma);
     }
-
-    // ==========================================
-    // TIMEOUT AUTOMAT
-    // ==========================================
 
     function timeout(uint id) public noReentrancy produsExista(id) {
         Produs storage p = produse[id];
@@ -246,10 +210,6 @@ contract MarketplaceSecondHand {
         p.status = Status.Expirat;
         numarListariPeAdresa[p.vanzator]--;
     }
-
-    // ==========================================
-    // FUNCTII DE CITIRE
-    // ==========================================
 
     function getProdus(uint id)
         public view produsExista(id)
